@@ -599,9 +599,10 @@ function stepTxt(keys) {
 }
 function allItems() {
   var map = {}, out = [];
+  // Dans l'agenda, seules les dates de lancement deviennent des tâches.
   D.sups.forEach(function (s) {
     STEPS.forEach(function (st) {
-      var k = st[0]; if (!s[k]) return;
+      var k = st[0]; if (k !== 'p' || !s[k]) return;
       var key = s.id + '@' + s[k];
       if (!map[key]) { map[key] = { kind: 'sup', s: s, iso: s[k], keys: [] }; out.push(map[key]); }
       map[key].keys.push(k);
@@ -662,7 +663,7 @@ function renderAgenda() {
       column('todo', '1', 'À faire', todo, 10, todo.length + (todo.length > 1 ? ' tâches' : ' tâche') + ' · par date', ui.q ? 'Aucune tâche ne correspond.' : 'Tout est fait. Bravo!') +
       column('done', CHECK, 'Terminé', done, 8, done.length + (done.length > 1 ? ' tâches terminées' : ' tâche terminée'), 'Clique sur le rond d’une tâche pour la ranger ici.') +
     '</div>' +
-    '<p class="note">Clique sur une tâche pour la modifier : dates, responsables, statut. Le rond à droite la range dans « Terminé ».</p></section>' +
+    '<p class="note">Seuls les lancements apparaissent ici ; les délais partenaires et les dates de diffusion sont dans Supports. Clique sur une tâche pour la modifier, le rond à droite la range dans « Terminé ».</p></section>' +
     (ui.q ? '' : '<section style="display:flex;flex-direction:column;gap:14px"><h2>Jalons 2027</h2><ol class="jalons">' + JALONS.map(function (j) {
       return '<li class="' + (j[0] === VERNISSAGE ? 'v' : '') + (j[0] < t ? ' past' : '') + '"><b>' + fmtJ(j[0]) + '</b><span>' + esc(j[1]) + '</span></li>';
     }).join('') + '</ol></section>');
