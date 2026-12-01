@@ -151,12 +151,15 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:24px;line-heigh
 .sname b{font-size:15px;line-height:1.25;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
 .sname:hover b{text-decoration-color:var(--accent)}
 .sname span{font-size:13px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.srow.done .sname b{color:var(--gone);text-decoration:line-through}
+.stable tr.srow.done > *{background:rgba(101,179,46,.24)}
+.stable tr.srow.done:hover > *{background:rgba(101,179,46,.3)}
+.srow.done .sname b{text-decoration-color:var(--p)}
+.srow.done td.dt.dok{color:var(--text)}
 td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.dt.dif{font-weight:700}
 td.dt.late{color:var(--late);font-weight:700}
-td.dt.ok{color:var(--gone)}
-td.dt.ok:after{content:" ✓";color:var(--accent);font-weight:700}
+td.dt.dok{color:var(--gone)}
+td.dt.dok:after{content:" ✓";color:var(--accent);font-weight:700}
 td.dt.nd{color:var(--faint)}
 td.ou{color:var(--soft);min-width:130px}
 td.qui{min-width:110px}
@@ -172,13 +175,14 @@ td.qui{min-width:110px}
   .stable tr.ph th{padding:20px 2px 10px}
   .stable tr.srow{display:flex;flex-wrap:wrap;gap:12px 0;padding:14px 16px;margin-top:8px;background:var(--card);border-radius:18px}
   .stable tr.srow > *{padding:0;border:0;background:transparent!important}
+  .stable tr.srow.done{background:rgba(101,179,46,.24)}
   .stable tr.srow th{flex:1 1 100%}
   .sname{max-width:none}
   .stable td.dt{flex:1 1 33%;display:flex;flex-direction:column;gap:3px;white-space:normal}
   .stable td.ou,.stable td.qui{flex:1 1 100%;display:flex;gap:8px;min-width:0}
   .stable td[data-label]:before{content:attr(data-label);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-variant-numeric:normal}
   .stable td.ou:before,.stable td.qui:before{flex:0 0 64px;padding-top:2px}
-  .stable td.dt.ok:after{content:"✓ fait";font-size:12px}
+  .stable td.dt.dok:after{content:"✓ fait";font-size:12px}
   .stable td.stc{flex:1 1 100%}
   .stw{flex-direction:row;flex-wrap:wrap;align-items:center}
   .stable td.stc:before{display:none}
@@ -312,7 +316,6 @@ fieldset legend{padding:0;margin-bottom:6px}
     <button type="button" data-tab="agenda">Agenda</button>
     <button type="button" data-tab="supports">Supports</button>
     <button type="button" data-tab="budget">Budget</button>
-    <button type="button" data-tab="contacts">Contacts</button>
   </nav>
   <div class="search">
     <label>
@@ -677,20 +680,18 @@ function renderSupports() {
   }).join('');
   var rows = D.sups.filter(function (s) { return (ui.cat === 'Tous' || s.c === ui.cat) && hit(s.t, s.f, s.q.join(' '), s.k, s.c, s.w, s.n); });
   var byD = function (a, b) { var x = (a.d || '9999') + (a.p || ''), y = (b.d || '9999') + (b.p || ''); return x < y ? -1 : x > y ? 1 : 0; };
-  var active = rows.filter(function (s) { return s.st !== 'Fait'; }).sort(byD);
-  var finished = rows.filter(function (s) { return s.st === 'Fait'; }).sort(byD);
+  var active = rows.slice().sort(byD);
   var groups = [], gmap = {};
   active.forEach(function (s) {
     var key = s.d ? s.d.slice(0, 7) : 'zz';
     if (!gmap[key]) { gmap[key] = { key: key, label: s.d ? cap(MOISL[+s.d.slice(5, 7) - 1]) + ' ' + s.d.slice(0, 4) : 'À planifier', list: [] }; groups.push(gmap[key]); }
     gmap[key].list.push(s);
   });
-  if (finished.length) groups.push({ key: 'fait', label: 'Terminé', list: finished, done: true });
   var t = todayIso();
   function dateCell(s, k, label) {
     if (!s[k]) return '<td class="dt nd" data-label="' + label + '">' + (k === 'd' && s.n ? 'À voir' : '—') + '</td>';
     var dn = !!D.done[s.id + ':' + k], late = !dn && s[k] < t;
-    return '<td class="dt' + (k === 'd' ? ' dif' : '') + (dn ? ' ok' : late ? ' late' : '') + '" data-label="' + label + '">' + fmtDot(s[k]) + '</td>';
+    return '<td class="dt' + (k === 'd' ? ' dif' : '') + (dn ? ' dok' : late ? ' late' : '') + '" data-label="' + label + '">' + fmtDot(s[k]) + '</td>';
   }
   function row(s) {
     var al = alertOf(s), sub = s.f || '';
@@ -709,7 +710,7 @@ function renderSupports() {
   return '<div class="toolbar"><div class="scroller" role="group" aria-label="Catégories">' + chips + '</div><button type="button" class="btn pri small" data-new-sup="1">+ Ajouter un support</button></div>' +
     (groups.length ? '<table class="stable"><caption class="sr">Supports par mois de diffusion</caption><thead><tr><th scope="col">Support</th><th scope="col">Lancement</th><th scope="col">Délai partenaire</th><th scope="col">Diffusion</th><th scope="col">Où</th><th scope="col">Qui</th><th scope="col">Statut</th></tr></thead>' + body + '</table>'
       : '<p class="card empty">Aucun support ne correspond.</p>') +
-    '<p class="note">Clique sur le nom d’un support pour tout modifier : nom, dates, où, qui, statut et remarques. Les supports faits passent dans « Terminé », en bas.</p>';
+    '<p class="note">Clique sur le nom d’un support pour tout modifier : nom, dates, où, qui, statut et remarques. Un support marqué « Fait » reste à sa place, surligné en vert.</p>';
 }
 
 // ---------- Tiroir (support ou tâche) ----------
@@ -901,14 +902,15 @@ function renderContacts() {
 }
 
 // ---------- rendu ----------
-var TITLES = { agenda: 'Agenda', supports: 'Supports', budget: 'Budget', contacts: 'Contacts' };
+var TITLES = { agenda: 'Agenda', supports: 'Supports', budget: 'Budget' };
 function renderView() {
   document.querySelectorAll('nav.tabs button').forEach(function (b) {
     if (b.getAttribute('data-tab') === ui.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
   document.getElementById('title').textContent = TITLES[ui.tab];
   document.getElementById('today').textContent = fmtLong(todayIso()) + ' ·';
-  var v = ui.tab === 'agenda' ? renderAgenda() : ui.tab === 'supports' ? renderSupports() : ui.tab === 'budget' ? renderBudget() : renderContacts();
+  if (!TITLES[ui.tab]) ui.tab = 'agenda';
+  var v = ui.tab === 'agenda' ? renderAgenda() : ui.tab === 'supports' ? renderSupports() : renderBudget();
   document.getElementById('view').innerHTML = v;
   if (ui.tab === 'budget') refreshBudget();
 }
@@ -948,7 +950,7 @@ document.addEventListener('click', function (e) {
   }
   if (b.hasAttribute('data-st')) {
     var p2 = a('data-st').split('|'), s2 = supById(p2[0]); if (!s2) return;
-    setStatut(s2, p2[1]); save(); renderView(); refocus('[data-st="' + p2[0] + '|' + s2.st + '"]') ; if (s2.st === 'Fait') toast('« ' + s2.t + ' » est rangé dans « Terminé »'); return;
+    setStatut(s2, p2[1]); save(); renderView(); refocus('[data-st="' + p2[0] + '|' + s2.st + '"]') ; if (s2.st === 'Fait') toast('« ' + s2.t + ' » est fait'); return;
   }
   // tiroir
   var P = ui.panel, X = panelTarget();
