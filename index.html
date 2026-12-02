@@ -952,7 +952,7 @@ function renderContacts() {
 
 // ---------- Stratégie (cadrage du plan de communication, août 2026) ----------
 var PLAN = {
-  central: ['Le fonds Kunz rassemble 150 ans de regards sur Nyon et ses habitants.', 'Il constitue à la fois une création photographique, un témoignage historique et une mémoire collective.'],
+  central: 'Le fonds Kunz rassemble 150 ans d’histoire sur Nyon et sa population.',
   objectifs: [
     ['Développer la fréquentation, l’engagement et la diversité des publics', ['Présences au vernissage, aux expositions et aux activités', 'Profils et provenance des visiteurs, lorsque c’est mesurable', 'Consultations de louiskunz.ch, Memobase et Cartolacôte', 'Taux d’engagement sur les réseaux sociaux']],
     ['Encourager la participation et l’appropriation citoyenne', ['Personnes photographiées par FOCALE', 'Nombre de contributions au crowdsourcing']],
@@ -1054,7 +1054,7 @@ function renderStrategie() {
   var con = P.contenus.filter(function (c) { return hit(c[0], c[1]); });
   var med = P.medias.filter(function (m) { return hit(m[0], m[1], m[2], m[3], m[4]); });
   var par = P.partenaires.filter(function (p) { return hit(p[0], p[1]); });
-  var showCentral = hit(P.central.join(' '), 'message central');
+  var showCentral = hit(P.central);
 
   if (obj.length) secs.push(['st-obj', 'Objectifs', '<div class="ggrid">' + obj.map(function (o) {
     var n = P.objectifs.indexOf(o) + 1;
@@ -1100,7 +1100,7 @@ function renderStrategie() {
   if (!secs.length && !showCentral) return '<p class="card empty">Rien ne correspond dans le plan de communication.</p>';
 
   var jump = secs.length > 1 ? '<nav class="stjump" aria-label="Parties du plan"><div class="scroller">' + secs.map(function (s) { return '<button type="button" class="chip" data-jump="' + s[0] + '">' + esc(s[1]) + '</button>'; }).join('') + '</div></nav>' : '';
-  var central = showCentral ? '<div class="centralw"><section class="central" aria-label="Message central"><span class="eyebrow">Message central</span><p class="big">' + esc(P.central[0]) + '</p><p class="sub">' + esc(P.central[1]) + '</p></section><div class="pic" role="img" aria-label="Photographie du fonds Kunz"></div></div>' : '';
+  var central = showCentral ? '<div class="centralw"><section class="central" aria-label="Message central"><p class="big">' + esc(P.central) + '</p></section><div class="pic" role="img" aria-label="Photographie du fonds Kunz"></div></div>' : '';
   return '<p class="stsrc">Le cadrage du plan de communication de l’exposition (version d’août 2026), en un coup d’œil.</p>' +
     central + jump +
     secs.map(function (s) { return '<section class="stsec" id="' + s[0] + '"><h2>' + esc(s[1]) + '</h2>' + s[2] + '</section>'; }).join('');
