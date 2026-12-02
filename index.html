@@ -289,6 +289,54 @@ fieldset legend{padding:0;margin-bottom:6px}
 .small{font-size:13px;color:var(--muted)}
 .ctag{flex-shrink:0;height:26px;padding:0 10px;display:flex;align-items:center;border-radius:13px;background:var(--line);color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap}
 
+/* Stratégie */
+.stjump{position:sticky;top:var(--hh,72px);z-index:6;margin:-10px -20px -6px;padding:10px 20px;background:rgba(11,14,9,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (max-width:640px){.stjump{margin:-10px -14px -6px;padding:10px 14px}}
+.stsec{display:flex;flex-direction:column;gap:14px;scroll-margin-top:calc(var(--hh,72px) + 72px)}
+.stsrc{margin:0;font-size:14px;color:var(--muted)}
+.centralw{display:flex;border-radius:22px;overflow:hidden;background:var(--accent)}
+.centralw .pic{display:none}
+@media (min-width:760px){.centralw .pic{display:block;flex:0 0 38%;background:#0B0E09 url('img/kunz-photo.jpg') center 38%/cover no-repeat}}
+.central{flex:1;min-width:0;padding:26px 26px 28px;color:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.central .eyebrow{color:var(--bg)}
+.central p{margin:0}
+.central .big{font-family:var(--display);font-weight:700;font-size:clamp(27px,4.2vw,44px);line-height:1.02;max-width:22ch}
+.central .sub{font-size:18px;line-height:1.4;font-weight:700;max-width:50ch}
+@media (max-width:640px){.central{padding:22px 20px 24px}.central .sub{font-size:16px}}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.ggrid.two{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.ggrid.three{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.gcard{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gcard h3{margin:0;font-size:18px;line-height:1.2;font-weight:700}
+.gcard p{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}
+.onum{font-family:var(--display);font-weight:700;font-size:34px;line-height:.9;color:var(--accent)}
+.cnum{width:34px;height:34px;flex-shrink:0;border-radius:17px;display:flex;align-items:center;justify-content:center;border:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:15px}
+.ctop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mlist{display:flex;flex-direction:column;gap:9px;padding-top:12px;border-top:1px solid var(--line)}
+.mlist ul{display:flex;flex-direction:column;gap:7px}
+.mlist li{position:relative;padding-left:16px;font-size:14px;line-height:1.4;color:var(--soft)}
+.mlist li:before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:3px;background:var(--accent)}
+.plist{display:flex;flex-direction:column;gap:12px}
+.plist li{font-size:14px;line-height:1.45;color:var(--soft)}
+.plist li b{color:var(--text)}
+.chead{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chead svg{flex-shrink:0}
+.chead small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chead b{display:block;font-family:var(--display);font-size:22px;line-height:1.05;margin-top:2px}
+.kw{font-weight:700}
+.tst{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;border:1.5px solid var(--l);color:var(--l);font-size:12px;font-weight:700;white-space:nowrap}
+.mgroup{display:flex;flex-direction:column;gap:6px}
+.mzone{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding:10px 2px 2px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.7fr);gap:6px 18px;padding:14px 16px;background:var(--card);border-radius:16px;font-size:14px;line-height:1.45}
+.mrow > *{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.mrow b{font-size:15px;line-height:1.3}
+.mrow .why{color:var(--muted)}
+.mrow .chk{display:inline-flex;padding:2px 9px;border-radius:10px;border:1.5px solid var(--l);color:var(--l);font-size:12px;font-weight:700;line-height:1.35}
+.prow{grid-template-columns:minmax(0,1fr) minmax(0,2.8fr)}
+@media (max-width:760px){.mrow,.prow{grid-template-columns:1fr;gap:6px}.mrow .why:empty{display:none}}
+.blink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 20px}
+.blink p{margin:0;flex:1 1 280px;color:var(--soft);font-size:15px;line-height:1.45}
+
 .foot{margin-top:18px;padding-top:20px;border-top:1px solid var(--card2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
 .foot .note{flex:1 1 320px}
 .footbtns{display:flex;flex-wrap:wrap;gap:8px}
@@ -316,6 +364,7 @@ fieldset legend{padding:0;margin-bottom:6px}
     <button type="button" data-tab="agenda">Agenda</button>
     <button type="button" data-tab="supports">Supports</button>
     <button type="button" data-tab="budget">Budget</button>
+    <button type="button" data-tab="strategie">Stratégie</button>
   </nav>
   <div class="search">
     <label>
@@ -901,8 +950,164 @@ function renderContacts() {
   return '<div class="contacts">' + (list || '<p class="card empty">Aucun contact ne correspond.</p>') + '</div>';
 }
 
+// ---------- Stratégie (cadrage du plan de communication, août 2026) ----------
+var PLAN = {
+  central: ['Le fonds Kunz rassemble 150 ans de regards sur Nyon et ses habitants.', 'Il constitue à la fois une création photographique, un témoignage historique et une mémoire collective.'],
+  objectifs: [
+    ['Développer la fréquentation, l’engagement et la diversité des publics', ['Présences au vernissage, aux expositions et aux activités', 'Profils et provenance des visiteurs, lorsque c’est mesurable', 'Consultations de louiskunz.ch, Memobase et Cartolacôte', 'Taux d’engagement sur les réseaux sociaux']],
+    ['Encourager la participation et l’appropriation citoyenne', ['Personnes photographiées par FOCALE', 'Nombre de contributions au crowdsourcing']],
+    ['Accroître la notoriété de Kunz et renforcer l’association de Nyon à la photographie et à son patrimoine photographique', ['Retombées médiatiques par zone géographique', 'Reprises des messages clés', 'Mentions associant Nyon à la photographie', 'Portée des contenus de campagne']],
+    ['Renforcer la visibilité et la reconnaissance de FOCALE', ['Mentions presse du rôle de FOCALE', 'Fréquentation de son exposition', 'Portraits et interviews des photographes impliqués', 'Engagement web et réseaux sociaux']]
+  ],
+  cercles: [
+    ['Cercle 1', 'Nyon', [
+      ['Habitantes et habitants de tous les quartiers,', 'y compris les nouveaux habitants et les personnes peu familières des institutions culturelles.'],
+      ['Publics actuels des musées, de la Bibliothèque et de FOCALE.', ''],
+      ['Jeunes adultes intéressés par la culture,', 'mais fréquentant encore peu les institutions.'],
+      ['Participants et contributeurs potentiels :', 'personnes souhaitant être photographiées aujourd’hui ; descendants, familles ou habitants capables d’identifier des visages et des lieux ou de partager des archives.'],
+      ['Familles, écoles et jeune public,', 'selon les activités de médiation proposées.'],
+      ['Seniors et résidents d’EMS,', 'particulièrement concernés par la mémoire familiale, les albums et l’évolution de Nyon.']
+    ]],
+    ['Cercle 2', 'La Côte', [
+      ['Habitant-es des communes de la région,', 'susceptibles de retrouver dans le fonds une histoire, un lieu ou une famille qui leur est proche.'],
+      ['Publics réguliers ou occasionnels des lieux culturels régionaux.', ''],
+      ['Adultes intéressé-es par l’histoire locale,', 'la généalogie et l’évolution du territoire.'],
+      ['Touristes déjà présents à Nyon ou sur La Côte,', 'à la recherche d’une activité culturelle.']
+    ]],
+    ['Cercle 3', 'Vaud, Romandie, Suisse', [
+      ['Grand public romand intéressé par le patrimoine :', 'le préavis cite déjà des expositions comparables à Neuchâtel et Winterthur. Il existe un public suisse habitué à ce genre d’exposition.'],
+      ['Publics affinitaires', 'intéressés par la photographie, les arts visuels, l’histoire, le patrimoine, les archives, la généalogie ou l’évolution des modes de vie.'],
+      ['Publics pratiquant les sorties culturelles.', ''],
+      ['Jeunes adultes et publics occasionnels,', 'sensibles à une expérience visuelle, accessible et partageable.']
+    ]]
+  ],
+  messages: [
+    ['Un regard', 'artistique', 'var(--accent)', 'Les photographies du fonds Kunz ne sont pas seulement des archives : elles témoignent d’un regard artistique sur les personnes, Nyon et le Léman. Cadrages, lumières et mises en scène leur donnent encore aujourd’hui une force particulière.'],
+    ['Le portrait d’une', 'société', 'var(--p)', 'Vêtements, métiers, attitudes, décors et portraits de famille racontent la société nyonnaise de l’époque. Ces photographies montrent comment les habitants vivaient, se présentaient et souhaitaient être représentés.'],
+    ['Une aventure', 'technique', 'var(--l)', 'Le fonds Kunz permet de découvrir comment la photographie était réalisée autrefois. Des plaques de verre à leur numérisation actuelle, le projet révèle l’évolution des techniques et le travail nécessaire pour préserver ces images.'],
+    ['Une', 'histoire', '#a5c72b', 'Les images de Kunz relient les visages du Nyon d’hier à ceux d’aujourd’hui. En reconnaissant une personne, une famille ou un endroit, chacun peut contribuer à compléter et transmettre cette mémoire commune.', 'collective à faire revivre']
+  ],
+  canaux: [
+    ['Affichage', 'Réseaux d’affichage de la Ville, institutions culturelles, gare, commerces et lieux partenaires, avec plusieurs vagues pendant le projet.'],
+    ['Communication numérique', 'Publicités ciblées sur Instagram et Facebook ; publications sur les comptes existants ; louiskunz.ch ; sites et newsletters de la Ville et des institutions ; agendas culturels en ligne.'],
+    ['Presse et médias', 'Dossier et images de presse ; angles journalistiques ; contacts et relances personnalisés auprès des médias régionaux, romands, nationaux et spécialisés, en français et en allemand ; suivi des retombées.'],
+    ['Relais et partenariats', 'FOCALE, écoles et gymnase, communes voisines, associations, commerces, hôtels, Office du tourisme et réseau du Bicentenaire de la photographie.'],
+    ['Supports imprimés ciblés', 'Flyers, dépliants et programme commun diffusés dans les institutions partenaires, les lieux culturels, les commerces et les points touristiques.'],
+    ['Créateurs de contenu', 'Collaborations ponctuelles avec quelques profils locaux ou romands liés à la photographie, au patrimoine et aux sorties culturelles.', 'Canal complémentaire à tester']
+  ],
+  contenus: [
+    ['Identité visuelle', 'Visuel principal, affiche, univers graphique et modèles de déclinaison.'],
+    ['Photographies professionnelles', 'Visuels de campagne, portraits, expositions et banque d’images légendées pour la presse.'],
+    ['Contenus audiovisuels', 'Teaser animé, vidéos, interviews, coulisses et formats verticaux sous-titrés ; films.'],
+    ['Contenus éditoriaux', 'Présentation générale, messages clés, histoires issues du fonds, légendes, informations pratiques.'],
+    ['Supports numériques', 'louiskunz.ch, publications et stories, newsletters, bannières et contenus pour les agendas.'],
+    ['Outils presse et partenaires', 'Communiqué, dossier de presse, sélection d’images et kit de communication prêt à relayer.'],
+    ['Supports imprimés', 'Affiches, flyers, programme commun, invitations et signalétique de campagne.'],
+    ['Outils de suivi', 'QR codes et liens traçables adaptés aux principaux supports.']
+  ],
+  // [zone, média, contact, à vérifier, pourquoi]
+  medias: [
+    ['Nyon', 'Journal communal de Nyon', 'Rédaction', 'Contact à confirmer', ''],
+    ['Nyon', 'Newsletter de la Ville', 'Ophélie', '', ''],
+    ['La Côte', 'La Côte', 'Valérie Geneux, Caroline Gebhard, Maxime Maillard', '', 'Valérie Geneux était sur scène lors de l’événement RTS consacré à la mémoire de Nyon. Caroline Gebhard a déjà consacré un article aux albums photographiques nyonnais en 2024.'],
+    ['La Côte', 'NRTV', 'Andrea Bras Lopo', '', 'Couvre l’actualité régionale nyonnaise en vidéo.'],
+    ['Vaud', '24 heures', 'Gregory Wicky', '', 'Chef de la rubrique vaudoise, a déjà écrit sur les Journées du patrimoine vaudoises.'],
+    ['Romandie', 'Tribune de Genève', 'Florence Millioud', 'Rattachement à vérifier', 'Lectorat proche de Nyon. La Tribune de Genève et 24 heures partagent en partie la même rédaction.'],
+    ['Romandie', 'Le Temps', 'Éléonore Sulser, Stéphane Gobbo', '', 'Éléonore Sulser couvre régulièrement les expositions de photographie. Stéphane Gobbo est journaliste spécialisé en photographie.'],
+    ['Romandie', 'RTS', 'Florence Grivel (angle expo), Malik Melihi (angle mémoire et archives)', '', 'Florence Grivel est spécialiste des arts visuels à la RTS (émission Vertigo). Malik Melihi a déjà co-organisé avec la Ville un événement d’archives sur la mémoire de Nyon.'],
+    ['Romandie', 'RTS TATAKI', '', 'Contact à confirmer', 'Angle : « À quoi aurait ressemblé ton profil Instagram en 1900? »'],
+    ['Romandie', 'Le Matin, Le Matin Dimanche', 'Florence Millioud', 'Titre et rattachement à confirmer', 'Journaliste culturelle, historienne de l’art et spécialiste des arts visuels.'],
+    ['Romandie', 'Bilan', 'Étienne Dumont', 'Collaboration actuelle à confirmer', ''],
+    ['Suisse alémanique', 'NZZ', 'Katja Baigger', 'Périmètre actuel à vérifier', 'A couvert en 2026 une exposition sur des photographes suisses pionnières à la Fotostiftung Schweiz de Winterthur : un angle patrimoine photographique quasi identique à Kunz.'],
+    ['Spécialisés', 'Transbordeur', 'Rédaction', 'Contact éditorial à confirmer', 'Photographie et histoire.'],
+    ['Spécialisés', 'Revue vaudoise de généalogie et d’histoire des familles', 'Cercle généalogique vaudois, via ancetres.ch', '', 'Environ 270 membres généalogistes vaudois.'],
+    ['Spécialisés', 'Olivier Lugon', 'Expert, relais scientifique', 'Contact professionnel à confirmer', ''],
+    ['International', 'L’Œil de la Photographie', 'Rédaction, info@loeildelaphotographie.com', 'Adresse à vérifier avant envoi', 'Magazine quotidien spécialisé (France, international), référence en actualité photographique.']
+  ],
+  partenaires: [
+    ['Photo Elysée', 'Présence dans sa newsletter et son agenda ; publication ou story consacrée à Kunz ; mise à disposition de flyers.'],
+    ['Photo-Fribourg 2027', 'Communication croisée avec ce festival de photographie patrimoniale organisé aux mêmes dates ; intégration à ses relais du Bicentenaire.'],
+    ['BGE, Bicentenaire de la photographie', 'Inscription dans son agenda du Bicentenaire ; relais dans sa newsletter et ses réseaux autour des fonds photographiques historiques.'],
+    ['Images Vevey', 'Publication sur ses réseaux, mention dans sa newsletter et relais auprès de son importante communauté photographique.'],
+    ['Musée suisse de l’appareil photographique', 'A une exposition sur les anciens appareils photographiques.'],
+    ['Centre de la photographie Genève', 'Publication croisée et diffusion dans ses newsletters grand public, photographes et scolaires.'],
+    ['Visions du Réel', 'Film de Catherine.'],
+    ['Château de Prangins', 'Promotion croisée auprès d’un public régional intéressé par l’histoire : newsletter, réseaux et supports à l’accueil.'],
+    ['Fotomuseum Winterthur', 'A déjà fait une exposition sur Kunz.'],
+    ['Photo Forum Bienne', 'Musée de la région qui s’intéresse à la photographie.']
+  ]
+};
+function rings(n) {
+  var dim = ['#3A4632', '#2C3526', '#20271B'], on = 'var(--accent)';
+  var f = function (i) { return n === i ? on : dim[i - 1]; };
+  return '<svg aria-hidden="true" width="58" height="58" viewBox="0 0 58 58">' +
+    '<circle cx="29" cy="29" r="28" fill="' + f(3) + '" stroke="var(--card)" stroke-width="2"/>' +
+    '<circle cx="29" cy="29" r="19" fill="' + f(2) + '" stroke="var(--card)" stroke-width="2"/>' +
+    '<circle cx="29" cy="29" r="10" fill="' + f(1) + '" stroke="var(--card)" stroke-width="2"/></svg>';
+}
+function renderStrategie() {
+  var P = PLAN, secs = [];
+  var obj = P.objectifs.filter(function (o) { return hit(o[0], o[1].join(' ')); });
+  var cer = P.cercles.map(function (c) { return [c[0], c[1], c[2].filter(function (l) { return hit(c[1], l[0], l[1]); })]; }).filter(function (c) { return c[2].length; });
+  var msg = P.messages.filter(function (m) { return hit(m[0], m[1], m[3], m[4]); });
+  var can = P.canaux.filter(function (c) { return hit(c[0], c[1]); });
+  var con = P.contenus.filter(function (c) { return hit(c[0], c[1]); });
+  var med = P.medias.filter(function (m) { return hit(m[0], m[1], m[2], m[3], m[4]); });
+  var par = P.partenaires.filter(function (p) { return hit(p[0], p[1]); });
+  var showCentral = hit(P.central.join(' '), 'message central');
+
+  if (obj.length) secs.push(['st-obj', 'Objectifs', '<div class="ggrid">' + obj.map(function (o) {
+    var n = P.objectifs.indexOf(o) + 1;
+    return '<article class="card gcard"><span class="onum">' + pad(n) + '</span><h3>' + esc(o[0]) + '</h3>' +
+      '<div class="mlist"><span class="eyebrow">Comment mesurer</span><ul>' + o[1].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div></article>';
+  }).join('') + '</div>']);
+
+  if (cer.length) secs.push(['st-pub', 'Publics cibles', '<p class="stsrc">Trois cercles, du plus proche au plus large : on part de Nyon et on élargit à La Côte, puis à la Suisse romande et alémanique.</p><div class="ggrid">' + cer.map(function (c) {
+    var n = P.cercles.map(function (x) { return x[1]; }).indexOf(c[1]) + 1;
+    return '<article class="card gcard"><div class="chead">' + rings(n) + '<div><small>' + esc(c[0]) + '</small><b>' + esc(c[1]) + '</b></div></div>' +
+      '<ul class="plist">' + c[2].map(function (l) { return '<li><b>' + esc(l[0]) + '</b>' + (l[1] ? ' ' + esc(l[1]) : '') + '</li>'; }).join('') + '</ul></article>';
+  }).join('') + '</div>']);
+
+  if (msg.length) secs.push(['st-msg', 'Messages clés', '<div class="ggrid two">' + msg.map(function (m) {
+    return '<article class="card gcard"><h3>' + esc(m[0]) + ' <span class="kw" style="color:' + m[2] + '">' + esc(m[1]) + '</span>' + (m[4] ? ' ' + esc(m[4]) : '') + '</h3><p>' + esc(m[3]) + '</p></article>';
+  }).join('') + '</div>']);
+
+  if (can.length) secs.push(['st-can', 'Canaux de communication', '<div class="ggrid three">' + can.map(function (c) {
+    var n = P.canaux.indexOf(c) + 1;
+    return '<article class="card gcard"><div class="ctop"><span class="cnum">' + n + '</span>' + (c[2] ? '<span class="tst">' + esc(c[2]) + '</span>' : '') + '</div><h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + '</p></article>';
+  }).join('') + '</div>']);
+
+  if (con.length) secs.push(['st-con', 'Contenus et supports à produire', '<div class="ggrid">' + con.map(function (c) {
+    return '<article class="card gcard"><h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + '</p></article>';
+  }).join('') + '</div>']);
+
+  if (med.length) {
+    var zones = [];
+    med.forEach(function (m) { if (zones.indexOf(m[0]) < 0) zones.push(m[0]); });
+    secs.push(['st-med', 'Médias', '<p class="stsrc">Classés du plus proche au plus lointain, comme les cercles de publics. Les mentions encadrées sont à vérifier avant le premier envoi.</p>' + zones.map(function (z) {
+      return '<div class="mgroup"><h3 class="mzone">' + esc(z) + '</h3>' + med.filter(function (m) { return m[0] === z; }).map(function (m) {
+        return '<div class="mrow"><div><b>' + esc(m[1]) + '</b></div><div>' + (m[2] ? '<span>' + esc(m[2]) + '</span>' : '') + (m[3] ? '<span class="chk">' + esc(m[3]) + '</span>' : '') + '</div><div class="why">' + esc(m[4]) + '</div></div>';
+      }).join('') + '</div>';
+    }).join('')]);
+  }
+
+  if (par.length) secs.push(['st-par', 'Partenaires', '<p class="stsrc">Pour chaque partenaire, le relais de communication à lui demander.</p><div class="mgroup">' + par.map(function (p) {
+    return '<div class="mrow prow"><div><b>' + esc(p[0]) + '</b></div><div class="why" style="color:var(--soft)">' + esc(p[1]) + '</div></div>';
+  }).join('') + '</div>']);
+
+  if (!ui.q) secs.push(['st-bud', 'Budget', '<div class="card blink"><p>La répartition du budget se suit et se modifie dans l’onglet Budget : budget, dépenses prévues et dépenses effectuées, ligne par ligne.</p><button type="button" class="btn sec" data-tab="budget">Ouvrir le budget →</button></div>']);
+
+  if (!secs.length && !showCentral) return '<p class="card empty">Rien ne correspond dans le plan de communication.</p>';
+
+  var jump = secs.length > 1 ? '<nav class="stjump" aria-label="Parties du plan"><div class="scroller">' + secs.map(function (s) { return '<button type="button" class="chip" data-jump="' + s[0] + '">' + esc(s[1]) + '</button>'; }).join('') + '</div></nav>' : '';
+  var central = showCentral ? '<div class="centralw"><section class="central" aria-label="Message central"><span class="eyebrow">Message central</span><p class="big">' + esc(P.central[0]) + '</p><p class="sub">' + esc(P.central[1]) + '</p></section><div class="pic" role="img" aria-label="Photographie du fonds Kunz"></div></div>' : '';
+  return '<p class="stsrc">Le cadrage du plan de communication de l’exposition (version d’août 2026), en un coup d’œil.</p>' +
+    central + jump +
+    secs.map(function (s) { return '<section class="stsec" id="' + s[0] + '"><h2>' + esc(s[1]) + '</h2>' + s[2] + '</section>'; }).join('');
+}
+
 // ---------- rendu ----------
-var TITLES = { agenda: 'Agenda', supports: 'Supports', budget: 'Budget' };
+var TITLES = { agenda: 'Agenda', supports: 'Supports', budget: 'Budget', strategie: 'Stratégie' };
 function renderView() {
   document.querySelectorAll('nav.tabs button').forEach(function (b) {
     if (b.getAttribute('data-tab') === ui.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -910,7 +1115,7 @@ function renderView() {
   document.getElementById('title').textContent = TITLES[ui.tab];
   document.getElementById('today').textContent = fmtLong(todayIso()) + ' ·';
   if (!TITLES[ui.tab]) ui.tab = 'agenda';
-  var v = ui.tab === 'agenda' ? renderAgenda() : ui.tab === 'supports' ? renderSupports() : renderBudget();
+  var v = ui.tab === 'agenda' ? renderAgenda() : ui.tab === 'supports' ? renderSupports() : ui.tab === 'strategie' ? renderStrategie() : renderBudget();
   document.getElementById('view').innerHTML = v;
   if (ui.tab === 'budget') refreshBudget();
 }
@@ -931,6 +1136,11 @@ document.addEventListener('click', function (e) {
   if (!b) return;
   var a = function (n) { return b.getAttribute(n); };
   if (b.hasAttribute('data-tab')) { ui.tab = a('data-tab'); ui.panel = null; render(); try { window.scrollTo(0, 0); } catch (er) {} return; }
+  if (b.hasAttribute('data-jump')) {
+    var sec = document.getElementById(a('data-jump'));
+    if (sec) { var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; try { sec.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); } catch (er) { sec.scrollIntoView(); } }
+    return;
+  }
   if (b.hasAttribute('data-more')) { ui.exp[a('data-more')] = !ui.exp[a('data-more')]; renderView(); return; }
   if (b.hasAttribute('data-cat')) { ui.cat = a('data-cat'); renderView(); refocus('[data-cat="' + ui.cat + '"]'); return; }
   if (b.hasAttribute('data-open-sup')) { openPanel('sup', a('data-open-sup'), '[data-open-sup="' + a('data-open-sup') + '"]'); return; }
