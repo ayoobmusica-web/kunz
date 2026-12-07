@@ -401,8 +401,8 @@ var VERNISSAGE = '2027-06-03';
 var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 var MOISL = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 var JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
-var STEPS = [['p', 'Lancement', '#65b32e'], ['l', 'Délai partenaire', '#c3bd7a'], ['d', 'Diffusion', '#cdce00']];
-var STEPLONG = { p: 'Lancement', l: 'Délai donné au partenaire', d: 'Date de diffusion' };
+var STEPS = [['p', 'Lancement', '#65b32e'], ['l', 'Délai de livraison', '#c3bd7a'], ['d', 'Diffusion', '#cdce00']];
+var STEPLONG = { p: 'Lancement', l: 'Délai de livraison', d: 'Date de diffusion' };
 var CATS = ['Affichage et print', 'Web et réseaux', 'Partenaires', 'Presse et médias', 'Vidéo et photo', 'Invitations', 'Tous'];
 var STATUTS = ['À lancer', 'En cours', 'Fait'];
 var TEAM = ['Youb', 'Catherine Schmutz', 'Francine', 'Conservation', 'Graphiste', 'Imprimeur', 'Photographe', 'Vidéaste', 'Adrien Wagner', 'Luc Renaud', 'Goldbach'];
@@ -646,7 +646,7 @@ function toast(msg) { var el = document.getElementById('toast'); el.textContent 
 
 // ---------- Agenda ----------
 function stepTxt(keys) {
-  var names = keys.map(function (k) { return { p: 'Lancement', l: 'Délai partenaire', d: 'Diffusion' }[k]; });
+  var names = keys.map(function (k) { return { p: 'Lancement', l: 'Délai de livraison', d: 'Diffusion' }[k]; });
   return names.length === 3 ? 'Lancement, délai et diffusion' : names.join(' et ');
 }
 function allItems() {
@@ -715,7 +715,7 @@ function renderAgenda() {
       column('todo', '1', 'À faire', todo, 10, todo.length + (todo.length > 1 ? ' tâches' : ' tâche') + ' · par date', ui.q ? 'Aucune tâche ne correspond.' : 'Tout est fait. Bravo!') +
       column('done', CHECK, 'Terminé', done, 8, done.length + (done.length > 1 ? ' tâches terminées' : ' tâche terminée'), 'Clique sur le rond d’une tâche pour la ranger ici.') +
     '</div>' +
-    '<p class="note">Seuls les lancements apparaissent ici ; les délais partenaires et les dates de diffusion sont dans Supports. Clique sur une tâche pour la modifier, le rond à droite la range dans « Terminé ».</p></section>' +
+    '<p class="note">Seuls les lancements apparaissent ici ; les délais de livraison et les dates de diffusion sont dans Supports. Clique sur une tâche pour la modifier, le rond à droite la range dans « Terminé ».</p></section>' +
     (ui.q ? '' : '<section style="display:flex;flex-direction:column;gap:14px"><h2>Jalons 2027</h2><ol class="jalons">' + JALONS.map(function (j) {
       return '<li class="' + (j[0] === VERNISSAGE ? 'v' : '') + (j[0] < t ? ' past' : '') + '"><b>' + fmtJ(j[0]) + '</b><span>' + esc(j[1]) + '</span></li>';
     }).join('') + '</ol></section>');
@@ -746,7 +746,7 @@ function renderSupports() {
     var al = alertOf(s), sub = s.f || '';
     return '<tr class="srow' + (s.st === 'Fait' ? ' done' : '') + '">' +
       '<th scope="row"><button type="button" class="sname" data-open-sup="' + esc(s.id) + '"><b>' + esc(s.t || 'Sans nom') + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</button></th>' +
-      dateCell(s, 'p', 'Lancement') + dateCell(s, 'l', 'Délai partenaire') + dateCell(s, 'd', 'Diffusion') +
+      dateCell(s, 'p', 'Lancement') + dateCell(s, 'l', 'Délai de livraison') + dateCell(s, 'd', 'Diffusion') +
       '<td class="ou" data-label="Où">' + esc(s.k || '—') + '</td>' +
       '<td class="qui" data-label="Qui">' + esc(s.q.length ? s.q.join(', ') : '—') + '</td>' +
       '<td class="stc" data-label="Statut"><div class="stw"><div class="seg" role="group" aria-label="' + esc('Statut : ' + s.t) + '">' + STATUTS.map(function (v, i) {
@@ -757,7 +757,7 @@ function renderSupports() {
     return '<tbody><tr class="ph' + (g.done ? ' donegrp' : '') + '"><th colspan="7" scope="colgroup"><span class="h">' + esc(g.label) + '</span><span class="badge' + (g.done ? ' hi' : '') + '">' + g.list.length + '</span></th></tr>' + g.list.map(row).join('') + '</tbody>';
   }).join('');
   return '<div class="toolbar"><div class="scroller" role="group" aria-label="Catégories">' + chips + '</div><button type="button" class="btn pri small" data-new-sup="1">+ Ajouter un support</button></div>' +
-    (groups.length ? '<table class="stable"><caption class="sr">Supports par mois de diffusion</caption><thead><tr><th scope="col">Support</th><th scope="col">Lancement</th><th scope="col">Délai partenaire</th><th scope="col">Diffusion</th><th scope="col">Où</th><th scope="col">Qui</th><th scope="col">Statut</th></tr></thead>' + body + '</table>'
+    (groups.length ? '<table class="stable"><caption class="sr">Supports par mois de diffusion</caption><thead><tr><th scope="col">Support</th><th scope="col">Lancement</th><th scope="col">Délai de livraison</th><th scope="col">Diffusion</th><th scope="col">Où</th><th scope="col">Qui</th><th scope="col">Statut</th></tr></thead>' + body + '</table>'
       : '<p class="card empty">Aucun support ne correspond.</p>') +
     '<p class="note">Clique sur le nom d’un support pour tout modifier : nom, dates, où, qui, statut et remarques. Un support marqué « Fait » reste à sa place, surligné en vert.</p>';
 }
