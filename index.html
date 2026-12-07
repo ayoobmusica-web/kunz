@@ -337,6 +337,18 @@ fieldset legend{padding:0;margin-bottom:6px}
 .blink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 20px}
 .blink p{margin:0;flex:1 1 280px;color:var(--soft);font-size:15px;line-height:1.45}
 
+/* Connexion */
+.lscrim{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.62)}
+.login{position:fixed;z-index:46;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;padding:26px 24px 24px;display:flex;flex-direction:column;gap:16px;background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.login h2{font-size:28px}
+.login .note{color:var(--muted)}
+.login .err:empty{display:none}
+.login .ok2{color:var(--p);font-weight:700;font-size:14px}
+.login .ok2:empty{display:none}
+.linkbtn{border:0;background:transparent;padding:0;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn[hidden]{display:none}
+.login .actions .btn{flex:1 1 140px}
+
 .foot{margin-top:18px;padding-top:20px;border-top:1px solid var(--card2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
 .foot .note{flex:1 1 320px}
 .footbtns{display:flex;flex-wrap:wrap;gap:8px}
@@ -377,12 +389,13 @@ fieldset legend{padding:0;margin-bottom:6px}
 
 <main id="main">
   <div class="pagehead">
-    <div><small><span id="today"></span><span id="sync" role="status"></span></small><h1 id="title">Agenda</h1></div>
+    <div><small><span id="today"></span><span id="sync" role="status"></span><button type="button" id="loginbtn" class="linkbtn" data-login-open="1" hidden>Se connecter</button></small><h1 id="title">Agenda</h1></div>
   </div>
   <div id="view" class="view"></div>
   <footer class="foot">
-    <p class="note">Chaque modification est enregistrée automatiquement sur cet appareil. Pour la retrouver sur un autre appareil ou la mettre à l’abri, exporte une sauvegarde.</p>
+    <p class="note" id="footnote">Chaque modification est enregistrée automatiquement sur cet appareil. Pour la retrouver sur un autre appareil ou la mettre à l’abri, exporte une sauvegarde.</p>
     <div class="footbtns">
+      <button type="button" class="btn sec small" data-logout="1" hidden>Se déconnecter</button>
       <button type="button" class="btn sec small" data-export="1">Exporter une sauvegarde</button>
       <label class="btn sec small" for="importfile">Importer une sauvegarde</label>
       <input id="importfile" type="file" accept="application/json,.json" class="sr">
@@ -390,6 +403,7 @@ fieldset legend{padding:0;margin-bottom:6px}
   </footer>
 </main>
 <div id="layer"></div>
+<div id="loginlayer"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -397,6 +411,8 @@ fieldset legend{padding:0;margin-bottom:6px}
 'use strict';
 
 var SUP0 = [{"id": "s1", "t": "Pages web des 3 musées + agenda nyon.ch", "c": "Web et réseaux", "p": "2026-09-01", "l": "2026-10-23", "d": "2026-10-30", "w": "", "k": "Sites des 3 musées, nyon.ch", "q": "Youb", "f": "Page du projet sur les sites des trois musées et agenda participatif nyon.ch"}, {"id": "s2", "t": "Dossier d’images HD", "c": "Presse et médias", "p": "2026-11-01", "l": "2027-04-30", "d": "2027-05-27", "w": "", "k": "Presse (e-mail)", "q": "Youb + conservation", "f": "Dossier d’images : photos HD, légendes et crédits"}, {"id": "s3", "t": "Film sur le fonds Kunz", "c": "Vidéo et photo", "p": "2026-11-05", "l": "2027-02-15", "d": null, "w": "Catherine Schmutz", "n": "À voir avec Catherine Schmutz", "k": "À définir", "q": "Catherine Schmutz", "f": "Film autour du fonds Kunz"}, {"id": "s4", "t": "Newsletters des musées de Nyon", "c": "Partenaires", "p": "2026-11-23", "l": "2026-11-23", "d": "2026-11-23", "w": "Youb", "k": "Newsletters des musées", "q": "Youb", "f": "Encart Kunz dans les newsletters des musées de Nyon"}, {"id": "s5", "t": "Aftermovie · Adrien Wagner", "c": "Vidéo et photo", "p": "2026-12-01", "l": "2027-06-05", "d": "2027-06-09", "w": "Adrien Wagner", "k": "Réseaux sociaux, sites web", "q": "Adrien Wagner", "f": "Vidéo d’Adrien Wagner : aftermovie du vernissage"}, {"id": "s6", "t": "Coordination Cartolacôte", "c": "Presse et médias", "p": "2027-01-11", "l": "2027-01-29", "d": "2027-04-13", "w": "Cartolacôte", "k": "Cartolacôte", "q": "Cartolacôte", "f": "Coordination de la communication Cartolacôte"}, {"id": "s7", "t": "Relais École des sciences criminelles", "c": "Partenaires", "p": "2027-01-15", "l": "2027-04-23", "d": "2027-05-14", "w": "École des sciences criminelles", "k": "École des sciences criminelles", "q": "École des sciences criminelles", "f": "Relais universitaire : École des sciences criminelles"}, {"id": "s8", "t": "Vidéos pro : teaser et montages", "c": "Vidéo et photo", "p": "2027-01-15", "l": "2027-04-30", "d": "2027-05-04", "w": "", "k": "Réseaux sociaux, sites web", "q": "Adrien Wagner", "f": "Vidéos professionnelles : fonds, teaser et montage"}, {"id": "s9", "t": "Kit partenaires : photos HD et textes", "c": "Partenaires", "p": "2027-02-01", "l": "2027-02-19", "d": "2027-02-22", "w": "", "k": "Partenaires (e-mail)", "q": "Youb", "f": "Kit photos HD et textes pour la communication (partenaires et autres)"}, {"id": "s10", "t": "Visuels réseaux sociaux", "c": "Web et réseaux", "p": "2027-02-01", "l": "2027-02-26", "d": "2027-03-03", "w": "Youb", "k": "Instagram, Facebook", "q": "Youb", "f": "Déclinaisons graphiques pour les réseaux sociaux"}, {"id": "s11", "t": "Communiqué et formulaire Cartolacôte", "c": "Presse et médias", "p": "2027-02-01", "l": "2027-03-19", "d": "2027-04-13", "w": "Cartolacôte", "k": "Presse, réseaux sociaux", "q": "Youb + Cartolacôte", "f": "Communiqué Cartolacôte et formulaire participatif"}, {"id": "s12", "t": "Affiche F4 · hors Nyon", "c": "Affichage et print", "p": "2027-03-01", "l": "2027-04-16", "d": "2027-05-03", "w": "Goldbach (via Francine)", "k": "Hors Nyon", "q": "Goldbach (via Francine)", "f": ""}, {"id": "s14", "t": "Reels et vidéos courtes", "c": "Web et réseaux", "p": "2027-03-01", "l": "2027-04-23", "d": "2027-04-27", "w": "", "k": "Instagram, Facebook", "q": "Youb", "f": "Reels et vidéos courtes pour les réseaux sociaux"}, {"id": "s15", "t": "Programme PDF", "c": "Web et réseaux", "p": "2027-03-01", "l": "2027-04-30", "d": "2027-05-03", "w": "", "k": "Sites web, e-mail", "q": "Youb", "f": "Programme général PDF : expositions et rendez-vous"}, {"id": "s16", "t": "Affiche F4 · Nyon", "c": "Affichage et print", "p": "2027-03-01", "l": "2027-05-14", "d": "2027-05-31", "w": "Goldbach (via Francine)", "k": "Affichage Nyon", "q": "Goldbach (via Francine)", "f": "Affiche F4 · rue à Nyon"}, {"id": "s18", "t": "Créateurs de contenus (option)", "c": "Web et réseaux", "p": "2027-03-03", "l": "2027-04-03", "d": "2027-05-14", "w": "", "k": "Comptes des créateurs", "q": "Créateurs, si retenus", "f": "Publications de créateurs de contenus, si retenues"}, {"id": "s19", "t": "Newsletters des institutions partenaires", "c": "Partenaires", "p": "2027-04-12", "l": "2027-04-23", "d": "2027-05-03", "w": "", "k": "Newsletters des institutions", "q": "Institutions partenaires", "f": "Encart Kunz dans les newsletters des autres institutions"}, {"id": "s20", "t": "Annonce Vivre à Nyon (journal communal)", "c": "Presse et médias", "p": "2027-04-12", "l": "2027-04-23", "d": "2027-05-20", "w": "", "k": "Vivre à Nyon, tous-ménages Nyon", "q": "Ville de Nyon", "f": "Encart dans Vivre à Nyon, distribué dans toutes les boîtes aux lettres de Nyon (4 numéros par an)", "n": "Date de sortie du numéro de printemps 2027 à confirmer avec l’unité communication de la Ville"}, {"id": "s22", "t": "Flyer A5", "c": "Affichage et print", "p": "2027-04-12", "l": "2027-05-05", "d": "2027-05-10", "w": "", "k": "Commerces, lieux culturels", "q": "Youb + imprimeur", "f": "Flyer grand public A5 : lieux, dates et programme"}, {"id": "s23", "t": "Affiche A3 commerces", "c": "Affichage et print", "p": "2027-04-12", "l": "2027-05-05", "d": "2027-05-13", "w": "", "k": "Commerces, partenaires", "q": "Youb + imprimeur", "f": "Affiche A3 pour commerces et partenaires"}, {"id": "s24", "t": "Interviews vidéo", "c": "Vidéo et photo", "p": "2027-04-12", "l": "2027-05-05", "d": "2027-05-13", "w": "", "k": "Réseaux sociaux", "q": "Youb", "f": "Interviews vidéo des personnes du projet"}, {"id": "s25", "t": "Fichier d’adresses e-mail", "c": "Invitations", "p": "2027-04-12", "l": "2027-05-10", "d": null, "w": "Francine", "k": "Interne", "q": "Francine + Youb", "f": "Mise à jour des adresses courriel, dont liste Francine"}, {"id": "s26", "t": "Totems d’accueil", "c": "Affichage et print", "p": "2027-04-12", "l": "2027-05-26", "d": "2027-05-28", "w": "", "k": "Accueil des institutions", "q": "?", "f": "Totems d’accueil dans les institutions"}, {"id": "s27", "t": "Signalétique (option)", "c": "Affichage et print", "p": "2027-04-12", "l": "2027-05-26", "d": "2027-05-31", "w": "", "k": "Rues de Nyon", "q": "?", "f": "Signalétique d’orientation, si nécessaire"}, {"id": "s28", "t": "Newsletter de la Ville", "c": "Partenaires", "p": "2027-04-19", "l": "2027-04-30", "d": "2027-05-13", "w": "", "k": "Newsletter de la Ville", "q": "Ville de Nyon", "f": "Encart dans la newsletter de la Ville"}, {"id": "s29", "t": "Envoi presse", "c": "Presse et médias", "p": "2027-04-26", "l": "2027-05-14", "d": "2027-05-20", "w": "", "k": "Presse (e-mail)", "q": "Youb", "f": "Envoi presse : communiqué, dossier et images"}, {"id": "s30", "t": "Annonce La Côte (gratuite)", "c": "Presse et médias", "p": "2027-04-26", "l": "2027-05-21", "d": "2027-05-27", "w": "La Côte", "k": "La Côte, édition élargie du jeudi", "q": "La Côte", "f": "Encart gratuit dans l’édition élargie du jeudi, distribuée dans tous les ménages des districts de Nyon et de Morges", "n": "La Côte paraît du lundi au vendredi ; délai pour l’édition du jeudi : mardi 12h"}, {"id": "s31", "t": "Invitation par e-mail", "c": "Invitations", "p": "2027-05-03", "l": "2027-05-11", "d": "2027-05-18", "w": "", "k": "E-mail", "q": "Youb", "f": "Invitation au vernissage par courriel"}, {"id": "s32", "t": "Carton d’invitation", "c": "Invitations", "p": "2027-05-03", "l": "2027-05-14", "d": "2027-05-18", "w": "", "k": "Courrier postal", "q": "Youb + imprimeur", "f": "Carton d’invitation imprimé au vernissage"}, {"id": "s33", "t": "Dossier de presse", "c": "Presse et médias", "p": "2027-05-03", "l": "2027-05-21", "d": "2027-05-27", "w": "", "k": "Presse, site du Château", "q": "Youb", "f": "Dossier de presse PDF"}, {"id": "s34", "t": "Photos du vernissage", "c": "Vidéo et photo", "p": "2027-06-03", "l": "2027-06-04", "d": "2027-06-04", "w": "", "k": "Réseaux sociaux, presse", "q": "Photographe", "f": "Photographies du vernissage"}, {"id": "s36", "t": "Photos de l’exposition", "c": "Vidéo et photo", "p": "2027-06-04", "l": "2027-06-09", "d": "2027-06-10", "w": "", "k": "Presse, sites web", "q": "Photographe", "f": "Photographies des expositions"}, {"id": "s37", "t": "Flyer FOCALE", "c": "Affichage et print", "p": null, "l": null, "d": null, "w": "FOCALE et Catherine", "n": "À voir avec Catherine et FOCALE", "k": "FOCALE", "q": "FOCALE + Catherine Schmutz", "f": "Flyer FOCALE, avec droit de regard de la Culture"}, {"id": "a24", "t": "Annonce 24 heures", "c": "Presse et médias", "p": "2027-04-12", "l": "2027-05-20", "d": "2027-05-27", "w": "Régie Tamedia", "k": "24 heures, page culture « Sortir » du jeudi", "q": "Régie Tamedia", "f": "Annonce dans la page culture « Sortir » du jeudi", "n": "24 heures paraît du lundi au samedi ; délai « Sortir » : jeudi précédent 11h, à confirmer avec la régie"}, {"id": "atg", "t": "Annonce Tribune de Genève", "c": "Presse et médias", "p": "2027-04-12", "l": "2027-05-20", "d": "2027-05-27", "w": "Régie Tamedia", "k": "Tribune de Genève, édition du jeudi", "q": "Régie Tamedia", "f": "Annonce dans l’édition du jeudi", "n": "La Tribune de Genève paraît du lundi au samedi ; délai de remise à confirmer avec la régie"}];
+// Base de données en ligne (Firebase). Laisser null pour garder les données seulement sur l'appareil.
+var FB_CONFIG = {"apiKey": "AIzaSyA9XbaZdUSHemr_REls_nOXYUvuGVGTen8", "authDomain": "kunz-73b04.firebaseapp.com", "projectId": "kunz-73b04", "storageBucket": "kunz-73b04.firebasestorage.app", "messagingSenderId": "963416868454", "appId": "1:963416868454:web:2c7b4d321553bbe2f6cfa7"};
 var VERNISSAGE = '2027-06-03';
 var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 var MOISL = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -620,7 +636,10 @@ var SYNCTXT = {
   synced: ['Synchronisé sur tous tes appareils', 'ok'],
   slow: ['Synchronisation injoignable pour l’instant : modifications gardées sur cet appareil', 'warn'],
   error: ['Synchronisation interrompue : modifications gardées sur cet appareil', 'warn'],
-  readonly: ['Lecture seule : tes modifications restent sur cet appareil', 'warn']
+  readonly: ['Lecture seule : tes modifications restent sur cet appareil', 'warn'],
+  login: ['Non connecté : modifications gardées sur cet appareil', 'warn'],
+  denied: ['Accès refusé : vérifie ton adresse dans les règles Firebase', 'warn'],
+  offline: ['Hors ligne : modifications gardées sur cet appareil', 'warn']
 };
 var lastSave = 0;
 function hhmm(ts) { var d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -628,6 +647,7 @@ function setStatus(s) {
   sync.status = s;
   var el = document.getElementById('sync'), t = SYNCTXT[s] || SYNCTXT.local;
   el.textContent = t[0] + (s === 'local' && lastSave ? ' · ' + hhmm(lastSave) : ''); el.className = t[1] || (s === 'local' && lastSave ? 'ok' : '');
+  var lb = document.getElementById('loginbtn'); if (lb) lb.hidden = !(FB_CONFIG && cloud.ready && !cloud.user);
 }
 function pushedRev() { try { return localStorage.getItem(KEYP) || ''; } catch (e) { return ''; } }
 function markPushed(rev) { try { localStorage.setItem(KEYP, rev); } catch (e) {} }
@@ -643,6 +663,8 @@ function push() {
     sync.pushing = false;
     var code = e && e.code;
     if (code === 'invalid_argument') { sync.readonly = true; setStatus('readonly'); }
+    else if (code === 'permission-denied') setStatus('denied');
+    else if (code === 'unauthenticated') setStatus('login');
     else if (code === 'unavailable' && !sync.retried) { sync.retried = true; setTimeout(push, 800 + Math.random() * 900); }
     else setStatus('error');
   });
@@ -655,6 +677,130 @@ function applyRemote(nd) {
   if (ui.panel && ui.panel.id && !(ui.panel.kind === 'sup' ? supById(ui.panel.id) : taskById(ui.panel.id))) ui.panel = null;
   renderView(); if (ui.panel) renderPanel();
 }
+// Une mise à jour arrive de la base en ligne : la plus récente gagne.
+// Si cet appareil avait des modifications jamais envoyées et plus anciennes, elles sont gardées en secours.
+function handleSnap(snap, timer) {
+  var confirmed = !snap.metadata || !snap.metadata.fromCache;
+  if (confirmed && timer) clearTimeout(timer);
+  if (snap.metadata && snap.metadata.hasPendingWrites) return;
+  if (!snap.exists) {
+    if (!confirmed) return;
+    if (!sync.readonly && D.rev && D.rev !== pushedRev()) push(); else setStatus(sync.readonly ? 'readonly' : 'synced');
+    return;
+  }
+  var body = snap.data() || {}, rd = body.data;
+  if (!rd || typeof rd !== 'object') return;
+  if (rd.rev === D.rev) { if (confirmed && !sync.pushing) setStatus('synced'); return; }
+  var localDirty = D.rev && D.rev !== pushedRev();
+  if (localDirty && (D.at || 0) > (numOk(rd.at) || 0)) { if (confirmed) push(); return; }
+  if (localDirty) { try { localStorage.setItem(KEY + '-secours', JSON.stringify(D)); } catch (e) {} }
+  applyRemote(normalize(rd));
+  if (confirmed && !sync.pushing) setStatus('synced');
+}
+
+// ---------- base en ligne (Firebase) ----------
+var cloud = { ready: false, auth: null, fs: null, user: null, unsub: null, asked: false, pendingOpen: false };
+function loadScript(src) {
+  return new Promise(function (ok, ko) { var el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = ko; document.head.appendChild(el); });
+}
+function initCloud() {
+  setStatus('connecting');
+  loadScript('vendor/firebase-app-compat.js').then(function () {
+    return Promise.all([loadScript('vendor/firebase-auth-compat.js'), loadScript('vendor/firebase-firestore-compat.js')]);
+  }).then(function () {
+    firebase.initializeApp(FB_CONFIG);
+    cloud.auth = firebase.auth(); cloud.fs = firebase.firestore(); cloud.ready = true;
+    cloud.auth.onAuthStateChanged(function (u) {
+      cloud.user = u || null;
+      if (u) { closeLogin(); startCloudSync(); }
+      else { stopCloudSync(); setStatus('login'); if (!cloud.asked) { cloud.asked = true; openLoginWhenReady(); } }
+      renderAccount();
+    });
+  }, function () { setStatus('offline'); });
+}
+function startCloudSync() {
+  stopCloudSync();
+  var fdoc = cloud.fs.collection('kunz').doc('state');
+  sync.readonly = false; sync.retried = false;
+  sync.ref = {
+    set: function (body) { return fdoc.set({ json: JSON.stringify(body.data), at: body.at || 0 }); }
+  };
+  setStatus('connecting');
+  var timer = setTimeout(function () { if (sync.status === 'connecting') setStatus('slow'); }, 10000);
+  cloud.unsub = fdoc.onSnapshot({ includeMetadataChanges: true }, function (snap) {
+    handleSnap({ exists: snap.exists, metadata: snap.metadata, data: function () {
+      var v = snap.data() || {}, d = null; try { d = JSON.parse(v.json); } catch (e) {} return { data: d, at: v.at };
+    } }, timer);
+  }, function (e) { clearTimeout(timer); setStatus(e && e.code === 'permission-denied' ? 'denied' : 'error'); });
+}
+function stopCloudSync() { if (cloud.unsub) { try { cloud.unsub(); } catch (e) {} } cloud.unsub = null; sync.ref = null; clearTimeout(sync.timer); }
+function renderAccount() {
+  var lo = document.querySelector('[data-logout]'), fn = document.getElementById('footnote');
+  if (lo) lo.hidden = !cloud.user;
+  if (fn) fn.textContent = cloud.user
+    ? 'Connecté avec ' + (cloud.user.email || 'ton compte') + ' : chaque modification est enregistrée en ligne et se retrouve sur tous tes appareils.'
+    : 'Chaque modification est enregistrée automatiquement sur cet appareil. Connecte-toi pour la retrouver sur tous tes appareils, ou exporte une sauvegarde.';
+  setStatus(sync.status);
+}
+var LOGINERR = {
+  'auth/invalid-credential': 'E-mail ou mot de passe incorrect.', 'auth/wrong-password': 'E-mail ou mot de passe incorrect.',
+  'auth/user-not-found': 'E-mail ou mot de passe incorrect.', 'auth/invalid-email': 'Cette adresse e-mail n’est pas valable.',
+  'auth/too-many-requests': 'Trop d’essais : réessaie dans quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet pour l’instant.',
+  'auth/user-disabled': 'Ce compte est désactivé.', 'auth/missing-password': 'Tape ton mot de passe.',
+  'auth/email-already-in-use': 'Ce compte existe déjà : connecte-toi avec ton mot de passe.',
+  'auth/weak-password': 'Mot de passe trop court : 6 caractères minimum.'
+};
+function openLoginWhenReady() { if (splashGone) openLogin(); else cloud.pendingOpen = true; }
+function openLogin(create) {
+  if (!cloud.ready || cloud.user) return;
+  cloud.create = !!create;
+  var L = document.getElementById('loginlayer');
+  L.innerHTML = '<div class="lscrim" data-login-later="1"></div>' +
+    '<form class="login" id="loginform" role="dialog" aria-modal="true" aria-labelledby="l-title" novalidate>' +
+    '<h2 id="l-title">' + (create ? 'Créer ton accès' : 'Connexion') + '</h2>' +
+    '<p class="note">' + (create ? 'Première fois : choisis ton adresse e-mail et un mot de passe. Ensuite, tu te connectes avec les mêmes sur tous tes appareils.' : 'Connecte-toi pour retrouver les mêmes tâches, supports et budget sur tous tes appareils, même en navigation privée.') + '</p>' +
+    '<div class="fld"><label for="l-mail">E-mail</label><input id="l-mail" class="inp" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false"></div>' +
+    '<div class="fld"><label for="l-pw">Mot de passe</label><input id="l-pw" class="inp" type="password" autocomplete="' + (create ? 'new-password' : 'current-password') + '"></div>' +
+    (create ? '<div class="fld"><label for="l-pw2">Répète le mot de passe</label><input id="l-pw2" class="inp" type="password" autocomplete="new-password"></div>' : '') +
+    '<p class="err" id="l-err" role="alert"></p><p class="ok2" id="l-ok" role="status"></p>' +
+    '<div class="actions"><button type="submit" class="btn pri" id="l-go">' + (create ? 'Créer mon accès' : 'Se connecter') + '</button><button type="button" class="btn sec" data-login-later="1">Plus tard</button></div>' +
+    (create ? '<button type="button" class="linkbtn" data-login-mode="0" style="align-self:flex-start">J’ai déjà un accès : me connecter</button>'
+      : '<div style="display:flex;flex-wrap:wrap;gap:10px 20px"><button type="button" class="linkbtn" data-login-mode="1">Première fois : créer mon accès</button><button type="button" class="linkbtn" data-login-reset="1">Mot de passe oublié</button></div>') +
+    '</form>';
+  var m = document.getElementById('l-mail'); if (m) m.focus();
+}
+function closeLogin() { var L = document.getElementById('loginlayer'); if (L) L.innerHTML = ''; }
+function loginMsg(err, ok) { var e = document.getElementById('l-err'), o = document.getElementById('l-ok'); if (e) e.textContent = err || ''; if (o) o.textContent = ok || ''; }
+document.addEventListener('submit', function (e) {
+  if (e.target.id !== 'loginform') return;
+  e.preventDefault();
+  var mail = document.getElementById('l-mail').value.trim(), pw = document.getElementById('l-pw').value, go = document.getElementById('l-go');
+  var pw2 = document.getElementById('l-pw2'), label = cloud.create ? 'Créer mon accès' : 'Se connecter';
+  if (!mail || !pw) { loginMsg(!mail ? 'Tape ton adresse e-mail.' : 'Tape ton mot de passe.'); return; }
+  if (cloud.create && pw2 && pw2.value !== pw) { loginMsg('Les deux mots de passe ne sont pas pareils.'); return; }
+  loginMsg(''); go.disabled = true; go.textContent = cloud.create ? 'Création…' : 'Connexion…';
+  var call = cloud.create ? cloud.auth.createUserWithEmailAndPassword(mail, pw) : cloud.auth.signInWithEmailAndPassword(mail, pw);
+  call.then(function () { toast(cloud.create ? 'Accès créé, tu es connecté' : 'Connecté'); }, function (er) {
+    go.disabled = false; go.textContent = label;
+    loginMsg(LOGINERR[er && er.code] || 'Connexion impossible pour l’instant. Réessaie.');
+  });
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-login-open],[data-login-later],[data-login-reset],[data-login-mode],[data-logout]');
+  if (!b) return;
+  if (b.hasAttribute('data-login-open')) { openLogin(); return; }
+  if (b.hasAttribute('data-login-mode')) { var keep = (document.getElementById('l-mail') || {}).value || ''; openLogin(b.getAttribute('data-login-mode') === '1'); var m2 = document.getElementById('l-mail'); if (m2) { m2.value = keep; if (keep) document.getElementById('l-pw').focus(); } return; }
+  if (b.hasAttribute('data-login-later')) { closeLogin(); return; }
+  if (b.hasAttribute('data-login-reset')) {
+    var mail = (document.getElementById('l-mail') || {}).value || '';
+    if (!mail.trim()) { loginMsg('Tape d’abord ton adresse e-mail, puis clique à nouveau.'); return; }
+    cloud.auth.sendPasswordResetEmail(mail.trim()).then(function () { loginMsg('', 'E-mail envoyé : suis le lien pour choisir un nouveau mot de passe.'); }, function (er) { loginMsg(LOGINERR[er && er.code] || 'Envoi impossible pour l’instant.'); });
+    return;
+  }
+  if (b.hasAttribute('data-logout')) { cloud.auth.signOut().then(function () { toast('Déconnecté'); }); }
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('loginform')) closeLogin(); });
+
 function initSync() {
   var c = window.claude;
   if (!c || typeof c.use !== 'function') { setStatus('local'); return; }
@@ -667,23 +813,7 @@ function initSync() {
       Promise.resolve(user.canEdit()).then(function (ok) { if (ok === false) { sync.readonly = true; clearTimeout(sync.timer); clearTimeout(timer); setStatus('readonly'); } }, function () {});
     }
     sync.ref = db.doc('kunz/state');
-    sync.ref.onSnapshot(function (snap) {
-      var confirmed = !snap.metadata || !snap.metadata.fromCache;
-      if (confirmed) clearTimeout(timer);
-      if (snap.metadata && snap.metadata.hasPendingWrites) return;
-      if (!snap.exists) {
-        if (!confirmed) return;
-        if (!sync.readonly && D.rev && D.rev !== pushedRev()) push(); else setStatus(sync.readonly ? 'readonly' : 'synced');
-        return;
-      }
-      var body = snap.data() || {}, rd = body.data;
-      if (!rd || typeof rd !== 'object') return;
-      if (rd.rev === D.rev) { if (confirmed && !sync.pushing) setStatus('synced'); return; }
-      var localDirty = D.rev && D.rev !== pushedRev();
-      if (localDirty && (D.at || 0) > (numOk(rd.at) || 0)) { if (confirmed) push(); return; }
-      applyRemote(normalize(rd));
-      if (confirmed && !sync.pushing) setStatus('synced');
-    }, function () { clearTimeout(timer); setStatus('error'); });
+    sync.ref.onSnapshot(function (snap) { handleSnap(snap, timer); }, function () { clearTimeout(timer); setStatus('error'); });
   }, function () { clearTimeout(timer); setStatus('local'); });
 }
 
@@ -1341,14 +1471,14 @@ document.getElementById('q').addEventListener('input', function (e) { ui.q = e.t
 
 render();
 setStatus('local');
-initSync();
+if (FB_CONFIG) initCloud(); else initSync();
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
 // écran de chargement : une seconde au premier affichage
 var splash = document.getElementById('splash');
 var SPLASH_MS = 2600; // durée de l'écran de chargement, en millisecondes
 var splashGone = false;
-function hideSplash() { if (splashGone) return; splashGone = true; splash.classList.add('out'); setTimeout(function () { splash.remove(); }, 400); }
+function hideSplash() { if (splashGone) return; splashGone = true; splash.classList.add('out'); setTimeout(function () { splash.remove(); }, 400); if (cloud.pendingOpen) { cloud.pendingOpen = false; openLogin(); } }
 setTimeout(hideSplash, SPLASH_MS);
 splash.addEventListener('click', hideSplash);
 
